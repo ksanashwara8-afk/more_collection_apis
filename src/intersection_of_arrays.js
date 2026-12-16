@@ -1,4 +1,4 @@
-const intersection = function (firstItems, secondItems) {
+const intersection = (firstItems, secondItems) => {
     const inter = firstItems.filter((n) => secondItems.includes(n));
     return inter.filter((value, index) => inter.indexOf(value) === index);
 };

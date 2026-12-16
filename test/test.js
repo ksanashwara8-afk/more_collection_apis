@@ -2,6 +2,7 @@ const split = require("../src/split_the_array");
 const sort = require("../src/sort_the_items");
 const diff = require("../src/difference_of_arrays");
 const inter = require("../src/intersection_of_arrays");
+const skip = require("../src/skip_items");
 
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
@@ -91,5 +92,17 @@ describe("Intersection of arrays", () => {
     });
     it("Multiple occurences", () => {
         (inter.intersection([1, 3, 6, 8, 1, 2], [1, 2, 5]), [1, 2]);
+    });
+});
+
+describe("Skip items", () => {
+    it("Empty array", () => {
+        (skip.drop([], 2), []);
+    });
+    it("Count as 4", () => {
+        (skip.drop([1, 3, 6, 8, 1, 2], 4), [1, 2]);
+    });
+    it("Count as length of array", () => {
+        (skip.drop([1, 3, 6, 8, 1, 2], 6), []);
     });
 });
