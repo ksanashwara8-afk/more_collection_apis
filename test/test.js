@@ -1,5 +1,6 @@
 const split = require("../src/split_the_array");
 const sort = require("../src/sort_the_items");
+const diff = require("../src/difference_of_arrays");
 
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
@@ -34,6 +35,12 @@ describe("Partition by", () => {
 });
 
 describe("Sort the items", () => {
+    it("Empty array", () => {
+        assert.deepStrictEqual(
+            sort.orderBy([], (word) => word.length, "asc"),
+            [],
+        );
+    });
     it("Based on length asc", () => {
         assert.deepStrictEqual(
             sort.orderBy(
@@ -54,10 +61,25 @@ describe("Sort the items", () => {
             ["elephant", "ant", "cat"],
         );
     });
-    it("Based on ascii desc", () => {
+    it("Based on ascii asc", () => {
         assert.deepStrictEqual(
             sort.orderBy(["ant", "elephant", "cat"], (word) => word, "asc"),
             ["ant", "cat", "elephant"],
         );
+    });
+    it("Based on ascii desc", () => {
+        assert.deepStrictEqual(
+            sort.orderBy(["ant", "elephant", "cat"], (word) => word, "desc"),
+            ["elephant", "cat", "ant"],
+        );
+    });
+});
+
+describe("Difference of arrays", () => {
+    it("Empty array", () => {
+        (diff.difference([], [1, 2]), []);
+    });
+    it("Multiple occurences", () => {
+        (diff.difference([1, 3, 6, 8, 1, 2], [1, 2]), [3, 6, 8]);
     });
 });
