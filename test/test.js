@@ -1,4 +1,6 @@
 const split = require("../src/split_the_array");
+const sort = require("../src/sort_the_items");
+
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
 
@@ -27,6 +29,35 @@ describe("Partition by", () => {
             split.partitionBy([12, 2, 32, 4], (n) => n % 2),
 
             [[12, 2, 32, 4]],
+        );
+    });
+});
+
+describe("Sort the items", () => {
+    it("Based on length asc", () => {
+        assert.deepStrictEqual(
+            sort.orderBy(
+                ["ant", "elephant", "cat"],
+                (word) => word.length,
+                "asc",
+            ),
+            ["ant", "cat", "elephant"],
+        );
+    });
+    it("Based on length desc", () => {
+        assert.deepStrictEqual(
+            sort.orderBy(
+                ["ant", "elephant", "cat"],
+                (word) => word.length,
+                "desc",
+            ),
+            ["elephant", "ant", "cat"],
+        );
+    });
+    it("Based on ascii desc", () => {
+        assert.deepStrictEqual(
+            sort.orderBy(["ant", "elephant", "cat"], (word) => word, "asc"),
+            ["ant", "cat", "elephant"],
         );
     });
 });
