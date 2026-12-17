@@ -4,6 +4,7 @@ const diff = require("../src/difference_of_arrays");
 const inter = require("../src/intersection_of_arrays");
 const skip = require("../src/skip_items");
 const take = require("../src/take_the_items");
+const pick = require("../src/pick_properties");
 
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
@@ -117,5 +118,22 @@ describe("Take items", () => {
     });
     it("Count as length of array", () => {
         (take.take([1, 3, 6, 8, 1, 2], 6), [1, 3, 6, 8, 1, 2]);
+    });
+});
+
+describe("Pick properties", () => {
+    it("Empty object", () => {
+        (pick.pick({}, ["name", "score", "city"]), {});
+    });
+    it("Empty keys array", () => {
+        (pick.pick({ name: "Asha", score: 0, team: "Blue" }, []), {});
+    });
+    it("0 as value", () => {
+        (pick.pick({ name: "Asha", score: 0, team: "Blue" }, [
+            "name",
+            "score",
+            "city",
+        ]),
+            { name: "Asha", score: 0 });
     });
 });
