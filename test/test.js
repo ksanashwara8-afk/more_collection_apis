@@ -5,6 +5,7 @@ const inter = require("../src/intersection_of_arrays");
 const skip = require("../src/skip_items");
 const take = require("../src/take_the_items");
 const pick = require("../src/pick_properties");
+const group = require("../src/group_elements");
 
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
@@ -135,5 +136,17 @@ describe("Pick properties", () => {
             "city",
         ]),
             { name: "Asha", score: 0 });
+    });
+});
+
+describe("Group elements", () => {
+    it("Empty array", () => {
+        (group.chunk([], 2), []);
+    });
+    it("0 as size", () => {
+        (group.chunk([1, 3, 5, 6], 0), []);
+    });
+    it("2 as isze", () => {
+        (group.chunk([1, 3, 5, 6, 6], 2), [[1, 3], [5, 6], [6]]);
     });
 });
