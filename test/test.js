@@ -3,6 +3,7 @@ const sort = require("../src/sort_the_items");
 const diff = require("../src/difference_of_arrays");
 const inter = require("../src/intersection_of_arrays");
 const skip = require("../src/skip_items");
+const take = require("../src/take_the_items");
 
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
@@ -104,5 +105,17 @@ describe("Skip items", () => {
     });
     it("Count as length of array", () => {
         (skip.drop([1, 3, 6, 8, 1, 2], 6), []);
+    });
+});
+
+describe("Take items", () => {
+    it("Empty array", () => {
+        (take.take([], 2), []);
+    });
+    it("Count as 4", () => {
+        (take.take([1, 3, 6, 8, 1, 2], 4), [1, 3, 6, 8]);
+    });
+    it("Count as length of array", () => {
+        (take.take([1, 3, 6, 8, 1, 2], 6), [1, 3, 6, 8, 1, 2]);
     });
 });
