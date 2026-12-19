@@ -10,7 +10,6 @@ const partitionBy = (items, selectKey) => {
             start = i;
         }
     }
-
     return result;
 };
 
@@ -63,6 +62,37 @@ const chunk = (items, size) => {
 
 const compact = (items) => items.filter((x) => Boolean(x));
 
+const takeWhile = (items, predicate) => {
+    const result = [];
+
+    for (const i of items) {
+        if (!predicate(i)) return result;
+        result.push(i);
+    }
+};
+
+const distinct = function (items) {
+    const result = [];
+
+    for (let i = 0; i < items.length; i++) {
+        if (!result.includes(items[i])) {
+            result.push(items[i]);
+        }
+    }
+    return result;
+};
+
+const dedupe = function (items) {
+    const result = [];
+
+    for (let i = 0; i < items.length; i++) {
+        if (i === 0 || items[i] !== items[i - 1]) {
+            result.push(items[i]);
+        }
+    }
+    return result;
+};
+
 module.exports = {
     partitionBy,
     orderBy,
@@ -73,4 +103,7 @@ module.exports = {
     pick,
     chunk,
     compact,
+    takeWhile,
+    distinct,
+    dedupe,
 };

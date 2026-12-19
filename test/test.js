@@ -148,10 +148,43 @@ describe("Truthy elements", () => {
     it("Empty array", () => {
         (api.compact([]), []);
     });
-    it("0 as size", () => {
+    it("all truthy", () => {
         (api.compact([1, 3, 5, 6]), [1, 3, 5, 6]);
     });
-    it("2 as isze", () => {
+    it("truthy and falsy", () => {
         (api.compact(["", 0, [], {}, NaN, undefined, null]), [[], {}]);
+    });
+});
+
+describe("Take while", () => {
+    it("Empty array", () => {
+        (api.takeWhile([], (n) => n % 2 === 0), []);
+    });
+    it("falsy at last", () => {
+        (api.takeWhile([1, 3, 5, 6], (n) => n % 2 === 1), [1, 3, 5]);
+    });
+    it("falsy in middle", () => {
+        (api.takeWhile([2, 4, 5, 6], (n) => n % 2 === 0), [2, 4]);
+    });
+});
+
+describe("Distinct", () => {
+    it("Empty array", () => {
+        (api.distinct([]), []);
+    });
+    it("2 duplicates", () => {
+        (api.distinct([1, 3, 1, 3, 5]), [1, 3, 5]);
+    });
+});
+
+describe("Dedupe", () => {
+    it("Empty array", () => {
+        (api.dedupe([]), []);
+    });
+    it("no neighbour duplicates", () => {
+        (api.dedupe([1, 3, 5, 1, 3]), [1, 3, 5, 1, 3]);
+    });
+    it("Duplicate neighbours", () => {
+        (api.dedupe([1, 1, 2, 2, 4, 5, 1]), [1, 2, 4, 5, 1]);
     });
 });
